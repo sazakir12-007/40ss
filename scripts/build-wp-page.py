@@ -5,6 +5,7 @@ Usage: scripts/build-wp-page.py [output.html]   (default: wordpress/page-content
 Paste the output into a page via ⋮ → Code editor.
 """
 APP_URL = "https://sazakir12-007.github.io/40ss/"
+CONTACT = "sazakir12@gmail.com"
 
 ABOUT = [
     "Maulana Ashraf Ali Thanvi (Rahmathulaahi Alayhi) originally compiled the 40 Durood and Salaam from Marfu' (directly attributed) Ahadith. "
@@ -155,6 +156,7 @@ for p in ABOUT:
     para(p)
 heading("Note", level=3, center=False, color=GOLD)
 para(text(NOTE), color=BROWN)
+para(f'Developer contact: <a href="mailto:{CONTACT}">{CONTACT}</a>', color=BROWN)
 
 # Spiritual virtues
 s = data["spiritual_virtues"]
