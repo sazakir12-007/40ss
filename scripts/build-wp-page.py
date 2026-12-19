@@ -179,6 +179,8 @@ if more:
         if i > 1:
             separator()
         heading(f"{i}. {m['title']}", center=False, color=GOLD)
+        if m.get("intro"):
+            para(text(m["intro"]), color=BROWN)
         arabic(m["arabic"])
         para(f"<em>{text(m['transliteration'])}</em>", color=BLUE)
         para(text(m["translation_en"]))

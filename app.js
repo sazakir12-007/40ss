@@ -102,6 +102,7 @@
       <header class="section-title small"><div class="st-en">More Salawaats…</div></header>
       ${more.map((m, i) => `<article class="more-item">
         <h3>${i + 1}. ${esc(m.title)}</h3>
+        ${m.intro ? `<p class="more-intro">${esc(m.intro)}</p>` : ""}
         <div class="ar" lang="ar">${esc(m.arabic)}</div>
         ${settings.showTr ? `<p class="tr">${esc(m.transliteration)}</p>` : ""}
         ${settings.showEn ? `<p class="en">${esc(m.translation_en)}</p>` : ""}
