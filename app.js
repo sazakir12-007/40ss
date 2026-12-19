@@ -95,6 +95,20 @@
     </section>`;
   }
 
+  function moreHtml() {
+    const more = data.more_salawaat || [];
+    if (!more.length) return "";
+    return `<section class="card extra more">
+      <header class="section-title small"><div class="st-en">More Salawaats…</div></header>
+      ${more.map((m, i) => `<article class="more-item">
+        <h3>${i + 1}. ${esc(m.title)}</h3>
+        <div class="ar" lang="ar">${esc(m.arabic)}</div>
+        ${settings.showTr ? `<p class="tr">${esc(m.transliteration)}</p>` : ""}
+        ${settings.showEn ? `<p class="en">${esc(m.translation_en)}</p>` : ""}
+      </article>`).join("")}
+    </section>`;
+  }
+
   function renderAbout() {
     $("aboutBody").innerHTML = `
       <p>Maulana Ashraf Ali Thanvi (Rahmathulaahi Alayhi) originally compiled the 40 Durood and Salaam from Marfu' (directly attributed) Ahadith. He published them in his book titled <em>Zadus Saeed</em> (and also referenced them in <em>Nashrut-Teeb</em>).</p>
@@ -117,22 +131,24 @@
       if (horizontal()) html += itemHtml(it, heading);
       else html += heading + itemHtml(it);
     }
-    main.innerHTML = openingHtml() + html + virtuesHtml() + spiritualHtml();
+    main.innerHTML = openingHtml() + html + virtuesHtml() + spiritualHtml() + moreHtml();
   }
 
   // Index of the page in view when reading sideways: 0 is the opening, 1–40 the items, then the virtues and spiritual virtues.
   // Sideways pages run right-to-left like an Arabic book, so scrollLeft is 0 or negative.
   const pageIndex = () => Math.round(Math.abs(main.scrollLeft) / (main.clientWidth || 1));
+  const lastPage = () => main.querySelectorAll(":scope > .card").length - 1;
   const goToPage = (i, behavior = "auto") => main.scrollTo({ left: -i * main.clientWidth, behavior });
 
   function syncPos() {
     if (horizontal()) {
       const page = pageIndex(), n = data.items.length;
-      $("pagePos").textContent = page === 0 ? "Opening" : page === n + 1 ? "Virtues" : page > n ? "Spiritual virtues" : `${page} / ${n}`;
+      const after = ["Virtues", "Spiritual virtues", "More Salawaats"];
+      $("pagePos").textContent = page === 0 ? "Opening" : page > n ? after[page - n - 1] || "" : `${page} / ${n}`;
     }
     if (horizontal()) {
       $("toTop").hidden = pageIndex() === 0;
-      $("toBottom").hidden = pageIndex() >= data.items.length + 2;
+      $("toBottom").hidden = pageIndex() >= lastPage();
     } else {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       $("toTop").hidden = window.scrollY < window.innerHeight;
@@ -288,12 +304,12 @@
   main.addEventListener("scroll", () => data && syncPos(), { passive: true });
   $("toTop").onclick = () => horizontal() ? goToPage(0, "smooth") : window.scrollTo({ top: 0, behavior: "smooth" });
   $("toBottom").onclick = () => horizontal()
-    ? goToPage(data.items.length + 2, "smooth")
+    ? goToPage(lastPage(), "smooth")
     : window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
 
   document.addEventListener("keydown", (e) => {
     if (!data || !horizontal() || document.querySelector("dialog[open]")) return;
-    if (e.key === "ArrowLeft") goToPage(Math.min(pageIndex() + 1, data.items.length + 2), "smooth");
+    if (e.key === "ArrowLeft") goToPage(Math.min(pageIndex() + 1, lastPage()), "smooth");
     if (e.key === "ArrowRight") goToPage(Math.max(pageIndex() - 1, 0), "smooth");
   });
   window.addEventListener("resize", () => { if (data && horizontal()) rerender(); });

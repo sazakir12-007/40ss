@@ -170,6 +170,19 @@ for i, pt in enumerate(s["points"], 1):
     if pt.get("bullets"):
         items_list([text(b) for b in pt["bullets"]], color=GREEN)
 
+# More Salawaats
+more = data.get("more_salawaat", [])
+if more:
+    separator()
+    heading("More Salawaats…")
+    for i, m in enumerate(more, 1):
+        if i > 1:
+            separator()
+        heading(f"{i}. {m['title']}", center=False, color=GOLD)
+        arabic(m["arabic"])
+        para(f"<em>{text(m['transliteration'])}</em>", color=BLUE)
+        para(text(m["translation_en"]))
+
 # Link to the full app
 separator()
 para(f'Read it in the full app (themes, Arabic fonts, auto scroll, works offline): <a href="{APP_URL}">{APP_URL}</a>', align="center")

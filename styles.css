@@ -273,6 +273,9 @@ body.horizontal .section-title { margin: 4px 0 18px; }
 .verse cite { display: block; font-size: 13px; color: var(--muted); font-style: normal; }
 .virtues ul { padding-left: 18px; margin: 0; }
 .spiritual p { margin: 6px 0; }
+.more-item { padding: 10px 0; border-top: 1px dashed var(--border); }
+.more-item:first-of-type { border-top: 0; }
+.more-item h3 { margin: 0 0 4px; font-size: 16px; color: var(--accent); }
 .spiritual ol { padding-left: 22px; margin: 10px 0 0; }
 .spiritual ol > li { margin: 14px 0; }
 .spiritual ol > li::marker { color: var(--accent); font-weight: 700; }

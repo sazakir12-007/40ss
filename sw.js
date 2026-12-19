@@ -1,5 +1,5 @@
 // Bump VERSION whenever any cached file changes.
-const VERSION = "40ss-v23";
+const VERSION = "40ss-v24";
 
 // Needed to open the app at all; install fails if any of these cannot be fetched.
 const CORE = [
