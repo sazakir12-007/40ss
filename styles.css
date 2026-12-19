@@ -341,6 +341,10 @@ body.horizontal .page-pos {
 body.horizontal #toTop svg { transform: rotate(90deg); }
 body.horizontal #toBottom svg { transform: rotate(90deg); }
 
+.offline-banner {
+  position: fixed; left: 0; right: 0; top: calc(56px + env(safe-area-inset-top)); z-index: 4; padding: 8px 16px; text-align: center;
+  background: var(--accent-soft); color: var(--accent); font-size: 13px; border-bottom: 1px solid var(--border);
+}
 .toast {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: 20;
   bottom: calc(80px + env(safe-area-inset-bottom));

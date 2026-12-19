@@ -321,11 +321,33 @@
       : "Not saved for offline use yet – keep the app open with internet on for a moment";
   }
   // Offline use belongs to the standalone app, not to a page that embeds it.
-  if ("serviceWorker" in navigator && !embedded) {
-    const firstInstall = !navigator.serviceWorker.controller;
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (firstInstall) toast("Ready to use offline");
-    });
+  // Until the app is saved, a banner says so, so nobody switches data off too early.
+  async function setupOffline() {
+    const banner = $("offlineBanner");
+    const ready = await offlineReady();
+    if (!ready) {
+      banner.textContent = navigator.onLine
+        ? "Saving for offline use… keep the app open"
+        : "Not saved for offline use yet – open once with internet on";
+      banner.hidden = false;
+    }
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js");
+      reg.update().catch(() => {});
+      await navigator.serviceWorker.ready;
+      // Ask the browser not to clear the saved copy when the phone runs low on space.
+      navigator.storage?.persist?.().catch(() => {});
+      if (!ready && await offlineReady()) {
+        banner.hidden = true;
+        toast("✓ Ready to use offline");
+      }
+    } catch {
+      banner.textContent = "This browser cannot save the app for offline use – open it in Chrome";
+      banner.hidden = false;
+    }
+  }
+  if (!embedded) {
+    if ("serviceWorker" in navigator) setupOffline();
+    else { $("offlineBanner").textContent = "This browser cannot save the app for offline use – open it in Chrome"; $("offlineBanner").hidden = false; }
   }
 })();
