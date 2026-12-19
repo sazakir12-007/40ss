@@ -96,7 +96,8 @@
   }
 
   function moreHtml() {
-    const more = data.more_salawaat || [];
+    // Kept in the data but hidden until more_salawaat_visible is set to true.
+    const more = data.more_salawaat_visible ? data.more_salawaat || [] : [];
     if (!more.length) return "";
     return `<section class="card extra more">
       <header class="section-title small"><div class="st-en">More Salawaats…</div></header>

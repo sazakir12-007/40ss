@@ -171,7 +171,7 @@ for i, pt in enumerate(s["points"], 1):
         items_list([text(b) for b in pt["bullets"]], color=GREEN)
 
 # More Salawaats
-more = data.get("more_salawaat", [])
+more = data.get("more_salawaat", []) if data.get("more_salawaat_visible") else []
 if more:
     separator()
     heading("More Salawaats…")
