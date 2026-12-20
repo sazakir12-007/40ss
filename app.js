@@ -365,8 +365,12 @@
     }
     try {
       const reg = await navigator.serviceWorker.register("sw.js");
-      // Check for a newer version once, when the app opens.
+      // Check for a newer version when the app opens, and when it is brought back from the
+      // background (Android usually resumes an app rather than reopening it). No timed checks.
       reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && navigator.onLine) reg.update().catch(() => {});
+      });
       await navigator.serviceWorker.ready;
       // Ask the browser not to clear the saved copy when the phone runs low on space.
       navigator.storage?.persist?.().catch(() => {});
