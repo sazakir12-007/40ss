@@ -342,6 +342,16 @@
   // Until the app is saved, a banner says so, so nobody switches data off too early.
   async function setupOffline() {
     const banner = $("offlineBanner");
+    // Auto update: when a newer version takes over, reload into it, unless the reader is busy.
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || autoOn() || document.querySelector("dialog[open]")) return;
+      try { sessionStorage.setItem("40ss:updated", "1"); } catch {}
+      location.reload();
+    });
+    try {
+      if (sessionStorage.getItem("40ss:updated")) { sessionStorage.removeItem("40ss:updated"); toast("App updated"); }
+    } catch {}
     const ready = await offlineReady();
     if (!ready) {
       banner.textContent = navigator.onLine
@@ -352,6 +362,10 @@
     try {
       const reg = await navigator.serviceWorker.register("sw.js");
       reg.update().catch(() => {});
+      // Check again whenever the app comes back to the screen.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update().catch(() => {});
+      });
       await navigator.serviceWorker.ready;
       // Ask the browser not to clear the saved copy when the phone runs low on space.
       navigator.storage?.persist?.().catch(() => {});

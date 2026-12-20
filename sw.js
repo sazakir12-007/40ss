@@ -1,4 +1,4 @@
-// Bump VERSION whenever any cached file changes.
+// The publish workflow stamps VERSION with the commit, so every deploy reaches installed apps.
 const VERSION = "40ss-v26";
 
 // Needed to open the app at all; install fails if any of these cannot be fetched.
