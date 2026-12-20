@@ -9,6 +9,8 @@
   let current = store.get("current", null);
   let data = null;
 
+  // Replaced with the release date and build when the site is published (scripts/stamp-version.sh).
+  const APP_VERSION = "dev";
   const $ = (id) => document.getElementById(id);
   // True when shown inside another page, e.g. the WordPress plugin's frame.
   const embedded = window.self !== window.top;
@@ -113,6 +115,7 @@
 
   function renderAbout() {
     $("aboutBody").innerHTML = `
+      <p class="version">Version ${esc(APP_VERSION)}</p>
       <p>Maulana Ashraf Ali Thanvi (Rahmathulaahi Alayhi) originally compiled the 40 Durood and Salaam from Marfu' (directly attributed) Ahadith. He published them in his book titled <em>Zadus Saeed</em> (and also referenced them in <em>Nashrut-Teeb</em>).</p>
       <p>Shaykh al-Hadith Maulana Muhammad Zakariyya Kandhlawi (Rahmathulaahi Alayhi) famously popularized and re-narrated this exact compilation. He included it at the end of his widely read book <em>Faza'il-e-Durood Shareef</em> (Virtues of Durood) to share the blessings of the compilation with a wider audience.</p>
       <p>The collection consists of 25 forms of Durood (salutations of peace) and 15 forms of Salam (greetings of peace) extracted directly from prophetic traditions.</p>

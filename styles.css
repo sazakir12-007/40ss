@@ -357,6 +357,7 @@ body.horizontal #toBottom svg { transform: rotate(90deg); }
 
 .about-body { max-height: 65vh; overflow-y: auto; font-size: 14px; }
 .about-body p { margin: 6px 0; }
+.about-body .version { font-size: 12px; color: var(--muted); }
 .about-body ul { padding-left: 18px; }
 .about-body .ar { font-size: calc(var(--ar-size) - 4px); }
 

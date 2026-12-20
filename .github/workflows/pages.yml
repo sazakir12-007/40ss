@@ -25,8 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Stamp the offline cache version with this commit
-        run: sed -i "s/^const VERSION = .*/const VERSION = \"40ss-${GITHUB_SHA::7}\";/" sw.js && grep -m1 '^const VERSION' sw.js
+      - name: Stamp the version (About and offline cache) with this commit
+        run: scripts/stamp-version.sh . "$GITHUB_SHA"
       - name: Build WordPress plugin zip
         run: scripts/build-wordpress.sh darood-wa-salam.zip
       - uses: actions/upload-pages-artifact@v3
