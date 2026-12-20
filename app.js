@@ -9,7 +9,7 @@
   let current = store.get("current", null);
   let data = null;
 
-  // Replaced with the release date and build when the site is published (scripts/stamp-version.sh).
+  // Replaced with the number in version.txt when the site is published (scripts/stamp-version.sh).
   const APP_VERSION = "dev";
   const $ = (id) => document.getElementById(id);
   // True when shown inside another page, e.g. the WordPress plugin's frame.
@@ -364,11 +364,8 @@
     }
     try {
       const reg = await navigator.serviceWorker.register("sw.js");
+      // Check for a newer version once, when the app opens.
       reg.update().catch(() => {});
-      // Check again whenever the app comes back to the screen.
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") reg.update().catch(() => {});
-      });
       await navigator.serviceWorker.ready;
       // Ask the browser not to clear the saved copy when the phone runs low on space.
       navigator.storage?.persist?.().catch(() => {});

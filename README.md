@@ -25,6 +25,9 @@ Then open http://localhost:8000 and use "Install app" / "Add to Home Screen".
 
 When you change any cached file, bump `VERSION` in `sw.js` so installed copies update.
 
+## Version
+The number shown in About comes from `version.txt` (1.1, 1.2, …); raise it with each app update. Installed apps update automatically on every publish either way.
+
 ## WordPress plugin
 The same app is also packaged as a WordPress plugin, without changing the standalone app.
 - Download: [`wordpress/darood-wa-salam.zip`](wordpress/darood-wa-salam.zip) in this repo, or https://sazakir12-007.github.io/40ss/darood-wa-salam.zip (rebuilt on every push to `main`)
