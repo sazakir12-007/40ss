@@ -42,9 +42,9 @@
   };
 
   function itemHtml(it, heading = "") {
-    const src = settings.showSrc
+    const src = settings.showSrc && (it.source || it.benefits?.length || it.note)
       ? `<div class="src">
-          ${it.source ? `<h3>Source</h3><div>${esc(it.source)}</div>` : `<h3>Source</h3><div>Reference pending verification.</div>`}
+          ${it.source ? `<h3>Source</h3><div>${esc(it.source)}</div>` : ""}
           ${it.benefits?.length ? `<h3>Virtue</h3><ul>${it.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
           ${it.note ? `<div class="note">Note: ${esc(it.note)}</div>` : ""}
         </div>`
