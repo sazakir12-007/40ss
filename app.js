@@ -334,7 +334,10 @@
     .catch(() => { main.innerHTML = `<p class="empty">Could not load data.</p>`; });
 
   // Offline support: register straight away so the app is saved on the first visit.
+  // Saved means a service worker serves this page: it only becomes active after every core file is
+  // cached. The cache lookup covers the first visit, before it takes over.
   async function offlineReady() {
+    if (navigator.serviceWorker?.controller) return true;
     try { return !!(await caches.match("./")) && !!(await caches.match("data/40_durood.json")); } catch { return false; }
   }
   async function showOfflineStatus() {
@@ -379,8 +382,12 @@
         toast("✓ Ready to use offline");
       }
     } catch {
-      banner.textContent = "This browser cannot save the app for offline use – open it in Chrome";
-      banner.hidden = false;
+      // Registering fails offline (it cannot fetch for updates); only a real failure online means no support.
+      if (await offlineReady()) banner.hidden = true;
+      else if (navigator.onLine) {
+        banner.textContent = "This browser cannot save the app for offline use – open it in Chrome";
+        banner.hidden = false;
+      }
     }
   }
   if (!embedded) {
