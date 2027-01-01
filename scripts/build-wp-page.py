@@ -15,7 +15,7 @@ ABOUT = [
     "The collection consists of 25 forms of Durood (salutations of peace) and 15 forms of Salam (greetings of peace) extracted directly from prophetic traditions.",
 ]
 NOTE = (
-    "Utmost care has been taken in compiling the text, transliteration and translation on this page. "
+    "Utmost care has been taken in compiling the text and transliteration on this page. "
     "Should you find anything incorrect or not in order, kindly inform the developer so it can be corrected, in sha Allah. "
     "May Allah accept it from all of us."
 )
@@ -114,7 +114,6 @@ o = data["opening"]
 heading("Salutations Upon the Messenger Muhammad Sallallahu Alayhi Wa Sallam from Ahaadeeth", bold=True)
 arabic(o["arabic"], align="center")
 para(f"<em>{text(o['transliteration'])}</em>", align="center", color=BLUE)
-para(text(o["translation_en"]), align="center")
 
 SECTIONS = {
     "salawat": ("الصَّلَوَاتُ", "Salawat (1 – 25)"),
@@ -134,7 +133,6 @@ for it in data["items"]:
     heading(str(it["id"]), level=3, color=GOLD)
     arabic(it["arabic"])
     para(f"<em>{text(it['transliteration'])}</em>", color=BLUE)
-    para(text(it["translation_en"]))
     if it["source"]:
         para(f"<strong>Source:</strong> {text(it['source'])}", size="small", color=BROWN)
     for b in it["benefits"]:
@@ -183,7 +181,6 @@ if more:
             para(text(m["intro"]), color=BROWN)
         arabic(m["arabic"])
         para(f"<em>{text(m['transliteration'])}</em>", color=BLUE)
-        para(text(m["translation_en"]))
 
 # Link to the full app
 separator()
