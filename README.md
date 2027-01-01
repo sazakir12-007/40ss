@@ -3,14 +3,14 @@
 An offline-first PWA for reading and reciting the 40 Salawat & Salaam, as compiled in *Zad-us-Sa'eed* and reproduced in *Fazail-e-Durood*.
 
 ## Features
-- 25 salawat and 15 salaam, with Arabic, transliteration, English translation, source and virtues
+- 25 salawat and 15 salaam, with Arabic, transliteration, source and virtues (the English translation stays in the data and on the WordPress page)
 - Read vertically (scroll) or sideways (one durood per screen, swiping left to right like an Arabic book)
 - Full text of all 40 in sequence; tap a card to lightly highlight the one you are reciting (remembered between visits)
 - Auto scroll: highlights each durood in turn, moving on after a chosen time (10 s – 2 min), keeping the screen awake
 - Scroll-to-top and scroll-to-bottom buttons
 - About popup and Share link in the top menu
 - Themes: system, light, sepia, ocean, rose, lavender, emerald, dark, midnight and black (AMOLED)
-- Arabic fonts: Amiri, Scheherazade New, Noto Naskh Arabic, Lateef or the device default; adjustable size; toggle transliteration, translation and sources
+- Arabic fonts: Amiri, Scheherazade New, Noto Naskh Arabic, Lateef or the device default; adjustable size; toggle transliteration and sources
 - Works fully offline once installed (service worker, bundled Arabic fonts)
 
 ## Run locally

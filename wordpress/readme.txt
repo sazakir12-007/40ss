@@ -9,7 +9,7 @@ The 40 Salawat & Salaam upon the Prophet ﷺ, embedded on any page.
 
 == Description ==
 
-Shows the 40 Darood wa Salam with Arabic, transliteration and translation, sources and virtues. Readers can pick a theme and Arabic font, highlight the durood they are reciting, read vertically or sideways, and use timed auto scroll. Settings are remembered in the reader's browser.
+Shows the 40 Darood wa Salam with Arabic, transliteration, sources and virtues. Readers can pick a theme and Arabic font, highlight the durood they are reciting, read vertically or sideways, and use timed auto scroll. Settings are remembered in the reader's browser.
 
 == Installation ==
 

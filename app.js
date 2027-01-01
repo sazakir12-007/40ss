@@ -1,5 +1,5 @@
 (() => {
-  const DEFAULTS = { theme: "auto", direction: "vertical", font: "amiri", autoSec: 30, size: 30, showTr: true, showEn: true, showSrc: true };
+  const DEFAULTS = { theme: "auto", direction: "vertical", font: "amiri", autoSec: 30, size: 30, showTr: true, showSrc: true };
   const store = {
     get(k, d) { try { const v = localStorage.getItem("40ss:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("40ss:" + k, JSON.stringify(v)); } catch {} },
@@ -56,7 +56,6 @@
       </div>
       <div class="ar" lang="ar">${esc(it.arabic)}</div>
       ${settings.showTr ? `<p class="tr">${esc(it.transliteration)}</p>` : ""}
-      ${settings.showEn ? `<p class="en">${esc(it.translation_en)}</p>` : ""}
       ${src}
     </article>`;
   }
@@ -67,7 +66,6 @@
       <h2 class="opening-title">Salutations Upon the Messenger Muhammad <span class="pbuh">Sallallahu Alayhi Wa Sallam</span> from Ahaadeeth</h2>
       <div class="ar" lang="ar">${esc(o.arabic)}</div>
       ${settings.showTr ? `<p class="tr">${esc(o.transliteration)}</p>` : ""}
-      ${settings.showEn ? `<p class="en">${esc(o.translation_en)}</p>` : ""}
     </section>`;
   }
 
@@ -108,7 +106,6 @@
         ${m.intro ? `<p class="more-intro">${esc(m.intro)}</p>` : ""}
         <div class="ar" lang="ar">${esc(m.arabic)}</div>
         ${settings.showTr ? `<p class="tr">${esc(m.transliteration)}</p>` : ""}
-        ${settings.showEn ? `<p class="en">${esc(m.translation_en)}</p>` : ""}
       </article>`).join("")}
     </section>`;
   }
@@ -120,7 +117,7 @@
       <p>Shaykh al-Hadith Maulana Muhammad Zakariyya Kandhlawi (Rahmathulaahi Alayhi) famously popularized and re-narrated this exact compilation. He included it at the end of his widely read book <em>Faza'il-e-Durood Shareef</em> (Virtues of Durood) to share the blessings of the compilation with a wider audience.</p>
       <p>The collection consists of 25 forms of Durood (salutations of peace) and 15 forms of Salam (greetings of peace) extracted directly from prophetic traditions.</p>
       <h3 class="section-head">Note</h3>
-      <p>Utmost care has been taken in compiling the text, transliteration and translation in this app. Should you find anything incorrect or not in order, kindly inform the developer so it can be corrected, in sha Allah. May Allah accept it from all of us.</p>
+      <p>Utmost care has been taken in compiling the text and transliteration in this app. Should you find anything incorrect or not in order, kindly inform the developer so it can be corrected, in sha Allah. May Allah accept it from all of us.</p>
       <p>Developer contact: <a href="mailto:sazakir12@gmail.com">sazakir12@gmail.com</a></p>`;
   }
 
@@ -258,7 +255,6 @@
     $("sizeRange").value = settings.size;
     $("sizeVal").textContent = settings.size + "px";
     $("showTr").checked = settings.showTr;
-    $("showEn").checked = settings.showEn;
     $("showSrc").checked = settings.showSrc;
     if (!embedded) showOfflineStatus();
     dlg.showModal();
@@ -271,7 +267,6 @@
     settings.autoSec = Number($("autoSel").value);
     settings.size = Number($("sizeRange").value);
     settings.showTr = $("showTr").checked;
-    settings.showEn = $("showEn").checked;
     settings.showSrc = $("showSrc").checked;
     $("sizeVal").textContent = settings.size + "px";
     applySettings();
